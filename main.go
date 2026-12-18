@@ -111,6 +111,13 @@ func main() {
 			fmt.Println("Simbol                     :", adaSimbol)
 			fmt.Printf("Skor                       : %d / 100\n", skor)
 			fmt.Println("Kategori                   :", kategori)
+
+			if kategori == "Sangat Kuat" {
+				selesai = true
+				fmt.Println("Password sudah Sangat Kuat. Selesai.")
+			} else {
+				fmt.Println("Belum Sangat Kuat. Silakan masukkan password lain.")
+			}
 		}
 	}
 }
