@@ -7,24 +7,24 @@ import (
 	"strings"
 )
 
-const (
-	PanjangMin = 8
-	Bobot      = 20
-)
-
 func main() {
-	reader := bufio.NewReader(os.Stdin)
-	var (
-		password, kategori         string
-		karakter                   rune
-		skor, i                    int
-		totalSkor, jumlahPercobaan int
-		persentase, rataRata       float64
-		adaBesar, adaKecil         bool
-		adaAngka, adaSimbol        bool
-		panjangCukup, adaSpasi     bool
-		selesai                    bool
+	const (
+		PANJANG_MIN = 8
+		BOBOT       = 20
 	)
+
+	var (
+		password, kategori                 string
+		karakter                           rune
+		skor, i                            int
+		totalSkor, jumlahPercobaan         int
+		persentase, rataRata               float64
+		adaBesar, adaKecil, adaAngka       bool
+		adaSimbol, panjangCukup, adaSpasi  bool
+		selesai                            bool
+	)
+
+	reader := bufio.NewReader(os.Stdin)
 
 	selesai = false
 	totalSkor = 0
@@ -32,16 +32,10 @@ func main() {
 
 	for {
 		fmt.Print("Masukkan password (min. 8 karakter, tanpa spasi): ")
-		line, err := reader.ReadString('\n')
-		if err != nil && len(line) == 0 {
-			fmt.Println("\nInput berakhir. Program dihentikan.")
-			return
-		}
-
-		// Baca satu baris penuh lalu buang newline (\r\n) di akhir
+		line, _ := reader.ReadString('\n')
 		password = strings.TrimRight(line, "\r\n")
 
-		// Reset penanda
+		// reset penanda
 		skor = 0
 		adaBesar = false
 		adaKecil = false
@@ -52,25 +46,25 @@ func main() {
 
 		runes := []rune(password)
 
-		// Cek spasi
+		// cek spasi
 		i = 0
 		for i < len(runes) {
 			if runes[i] == ' ' {
 				adaSpasi = true
 			}
-			i++
+			i = i + 1
 		}
 
 		if adaSpasi {
 			fmt.Println("Password tidak boleh mengandung spasi. Coba lagi.")
 		} else {
-			// Kriteria 1: panjang minimal 8 karakter
-			if len(runes) >= PanjangMin {
+			// kriteria 1: panjang minimal 8 karakter
+			if len(runes) >= PANJANG_MIN {
 				panjangCukup = true
-				skor += Bobot
+				skor = skor + BOBOT
 			}
 
-			// Kriteria 2-5: jenis karakter
+			// kriteria 2-5: jenis karakter
 			i = 0
 			for i < len(runes) {
 				karakter = runes[i]
@@ -83,29 +77,29 @@ func main() {
 				} else {
 					adaSimbol = true
 				}
-				i++
+				i = i + 1
 			}
 
 			if adaBesar {
-				skor += Bobot
+				skor = skor + BOBOT
 			}
 			if adaKecil {
-				skor += Bobot
+				skor = skor + BOBOT
 			}
 			if adaAngka {
-				skor += Bobot
+				skor = skor + BOBOT
 			}
 			if adaSimbol {
-				skor += Bobot
+				skor = skor + BOBOT
 			}
 
-			// Hitung nilai desimal (float64)
-			persentase = float64(skor) / 100.0 * 100.0
-			totalSkor += skor
-			jumlahPercobaan++
+			// hitung nilai desimal (float)
+			persentase = float64(skor) / 100 * 100
+			totalSkor = totalSkor + skor
+			jumlahPercobaan = jumlahPercobaan + 1
 			rataRata = float64(totalSkor) / float64(jumlahPercobaan)
 
-			// Kategori: 5 tingkat
+			// kategori: 5 tingkat
 			if skor >= 81 {
 				kategori = "Sangat Kuat"
 			} else if skor >= 61 {
@@ -118,16 +112,16 @@ func main() {
 				kategori = "Sangat Lemah"
 			}
 
-			// Tampilkan hasil
+			// tampilkan hasil
 			fmt.Println("Panjang minimal 8 karakter :", panjangCukup)
-			fmt.Println("Huruf besar                :", adaBesar)
-			fmt.Println("Huruf kecil                :", adaKecil)
-			fmt.Println("Angka                      :", adaAngka)
-			fmt.Println("Simbol                     :", adaSimbol)
-			fmt.Printf("Skor                       : %d / 100\n", skor)
-			fmt.Printf("Persentase Kekuatan        : %.2f%%\n", persentase)
-			fmt.Printf("Rata-rata Skor             : %.2f\n", rataRata)
-			fmt.Println("Kategori                   :", kategori)
+			fmt.Println("Huruf besar : ", adaBesar)
+			fmt.Println("Huruf kecil : ", adaKecil)
+			fmt.Println("Angka : ", adaAngka)
+			fmt.Println("Simbol : ", adaSimbol)
+			fmt.Println("Skor : ", skor, "/ 100")
+			fmt.Println("Persentase Kekuatan : ", persentase, "%")
+			fmt.Println("Rata-rata Skor Semua Percobaan : ", rataRata)
+			fmt.Println("Kategori : ", kategori)
 
 			if kategori == "Sangat Kuat" {
 				selesai = true
