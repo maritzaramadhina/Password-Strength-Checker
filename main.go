@@ -28,4 +28,11 @@ func main() {
 		selesai            bool
 	)
 	selesai = false
+	for !selesai {
+		fmt.Print("Masukkan password (min. 8 karakter, tanpa spasi): ")
+		line, err := reader.ReadString('\n')
+		if err != nil && len(line) == 0 {
+			fmt.Println("\nInput berakhir. Program dihentikan.")
+			return
+		}
 }
