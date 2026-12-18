@@ -92,7 +92,7 @@ func main() {
 			if adaSimbol {
 				skor += Bobot
 			}
-			
+
 			if skor >= 81 {
 				kategori = "Sangat Kuat"
 			} else if skor >= 61 {
@@ -104,6 +104,13 @@ func main() {
 			} else {
 				kategori = "Sangat Lemah"
 			}
+			fmt.Println("Panjang minimal 8 karakter :", panjangCukup)
+			fmt.Println("Huruf besar                :", adaBesar)
+			fmt.Println("Huruf kecil                :", adaKecil)
+			fmt.Println("Angka                      :", adaAngka)
+			fmt.Println("Simbol                     :", adaSimbol)
+			fmt.Printf("Skor                       : %d / 100\n", skor)
+			fmt.Println("Kategori                   :", kategori)
 		}
 	}
 }
