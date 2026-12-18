@@ -14,29 +14,34 @@ const (
 
 func main() {
 	reader := bufio.NewReader(os.Stdin)
-
 	var (
-		password, kategori string
-		karakter           rune
-		skor               int
-		adaBesar           bool
-		adaKecil           bool
-		adaAngka           bool
-		adaSimbol          bool
-		panjangCukup       bool
-		adaSpasi           bool
-		selesai            bool
+		password, kategori         string
+		karakter                   rune
+		skor, i                    int
+		totalSkor, jumlahPercobaan int
+		persentase, rataRata       float64
+		adaBesar, adaKecil         bool
+		adaAngka, adaSimbol        bool
+		panjangCukup, adaSpasi     bool
+		selesai                    bool
 	)
+
 	selesai = false
-	for !selesai {
+	totalSkor = 0
+	jumlahPercobaan = 0
+
+	for {
 		fmt.Print("Masukkan password (min. 8 karakter, tanpa spasi): ")
 		line, err := reader.ReadString('\n')
 		if err != nil && len(line) == 0 {
 			fmt.Println("\nInput berakhir. Program dihentikan.")
 			return
 		}
+
+		// Baca satu baris penuh lalu buang newline (\r\n) di akhir
 		password = strings.TrimRight(line, "\r\n")
 
+		// Reset penanda
 		skor = 0
 		adaBesar = false
 		adaKecil = false
@@ -47,7 +52,8 @@ func main() {
 
 		runes := []rune(password)
 
-		i := 0
+		// Cek spasi
+		i = 0
 		for i < len(runes) {
 			if runes[i] == ' ' {
 				adaSpasi = true
@@ -58,7 +64,7 @@ func main() {
 		if adaSpasi {
 			fmt.Println("Password tidak boleh mengandung spasi. Coba lagi.")
 		} else {
-			// Kriteria 1: panjang harus minimal 8 karakter
+			// Kriteria 1: panjang minimal 8 karakter
 			if len(runes) >= PanjangMin {
 				panjangCukup = true
 				skor += Bobot
@@ -93,6 +99,13 @@ func main() {
 				skor += Bobot
 			}
 
+			// Hitung nilai desimal (float64)
+			persentase = float64(skor) / 100.0 * 100.0
+			totalSkor += skor
+			jumlahPercobaan++
+			rataRata = float64(totalSkor) / float64(jumlahPercobaan)
+
+			// Kategori: 5 tingkat
 			if skor >= 81 {
 				kategori = "Sangat Kuat"
 			} else if skor >= 61 {
@@ -104,12 +117,16 @@ func main() {
 			} else {
 				kategori = "Sangat Lemah"
 			}
+
+			// Tampilkan hasil
 			fmt.Println("Panjang minimal 8 karakter :", panjangCukup)
 			fmt.Println("Huruf besar                :", adaBesar)
 			fmt.Println("Huruf kecil                :", adaKecil)
 			fmt.Println("Angka                      :", adaAngka)
 			fmt.Println("Simbol                     :", adaSimbol)
 			fmt.Printf("Skor                       : %d / 100\n", skor)
+			fmt.Printf("Persentase Kekuatan        : %.2f%%\n", persentase)
+			fmt.Printf("Rata-rata Skor             : %.2f\n", rataRata)
 			fmt.Println("Kategori                   :", kategori)
 
 			if kategori == "Sangat Kuat" {
@@ -118,6 +135,10 @@ func main() {
 			} else {
 				fmt.Println("Belum Sangat Kuat. Silakan masukkan password lain.")
 			}
+		}
+
+		if selesai {
+			break
 		}
 	}
 }
