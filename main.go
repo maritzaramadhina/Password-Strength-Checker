@@ -92,4 +92,18 @@ func main() {
 			if adaSimbol {
 				skor += Bobot
 			}
+			
+			if skor >= 81 {
+				kategori = "Sangat Kuat"
+			} else if skor >= 61 {
+				kategori = "Kuat"
+			} else if skor >= 41 {
+				kategori = "Sedang"
+			} else if skor >= 21 {
+				kategori = "Lemah"
+			} else {
+				kategori = "Sangat Lemah"
+			}
+		}
+	}
 }
