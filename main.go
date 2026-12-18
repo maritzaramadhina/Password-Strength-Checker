@@ -46,4 +46,50 @@ func main() {
 		panjangCukup = false
 
 		runes := []rune(password)
+
+		i := 0
+		for i < len(runes) {
+			if runes[i] == ' ' {
+				adaSpasi = true
+			}
+			i++
+		}
+
+		if adaSpasi {
+			fmt.Println("Password tidak boleh mengandung spasi. Coba lagi.")
+		} else {
+			// Kriteria 1: panjang harus minimal 8 karakter
+			if len(runes) >= PanjangMin {
+				panjangCukup = true
+				skor += Bobot
+			}
+
+			// Kriteria 2-5: jenis karakter
+			i = 0
+			for i < len(runes) {
+				karakter = runes[i]
+				if karakter >= 'A' && karakter <= 'Z' {
+					adaBesar = true
+				} else if karakter >= 'a' && karakter <= 'z' {
+					adaKecil = true
+				} else if karakter >= '0' && karakter <= '9' {
+					adaAngka = true
+				} else {
+					adaSimbol = true
+				}
+				i++
+			}
+
+			if adaBesar {
+				skor += Bobot
+			}
+			if adaKecil {
+				skor += Bobot
+			}
+			if adaAngka {
+				skor += Bobot
+			}
+			if adaSimbol {
+				skor += Bobot
+			}
 }
