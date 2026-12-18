@@ -35,4 +35,15 @@ func main() {
 			fmt.Println("\nInput berakhir. Program dihentikan.")
 			return
 		}
+		password = strings.TrimRight(line, "\r\n")
+
+		skor = 0
+		adaBesar = false
+		adaKecil = false
+		adaAngka = false
+		adaSimbol = false
+		adaSpasi = false
+		panjangCukup = false
+
+		runes := []rune(password)
 }
