@@ -14,4 +14,18 @@ const (
 
 func main() {
 	reader := bufio.NewReader(os.Stdin)
+
+	var (
+		password, kategori string
+		karakter           rune
+		skor               int
+		adaBesar           bool
+		adaKecil           bool
+		adaAngka           bool
+		adaSimbol          bool
+		panjangCukup       bool
+		adaSpasi           bool
+		selesai            bool
+	)
+	selesai = false
 }
